@@ -18,6 +18,7 @@ import { Colors } from '@/constants/Colors';
 import { useApp } from '@/context/AppContext';
 import Bubble from '@/components/Bubble';
 import Avatar from '@/components/Avatar';
+import CallModal, { CallType } from '@/components/CallModal';
 
 export default function ChatDetailScreen() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function ChatDetailScreen() {
   
   const [inputText, setInputText] = useState('');
   const [selectedMediaUrl, setSelectedMediaUrl] = useState<string | null>(null);
+  const [activeCall, setActiveCall] = useState<CallType | null>(null);
   
   const flatListRef = useRef<FlatList>(null);
 
@@ -95,10 +97,18 @@ export default function ChatDetailScreen() {
         </View>
 
         <View style={styles.headerActions}>
-          <TouchableOpacity style={styles.headerBtn} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={styles.headerBtn}
+            activeOpacity={0.7}
+            onPress={() => setActiveCall('audio')}
+          >
             <Ionicons name="call-outline" size={20} color={Colors.primary} />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.headerBtn} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={styles.headerBtn}
+            activeOpacity={0.7}
+            onPress={() => setActiveCall('video')}
+          >
             <Ionicons name="videocam-outline" size={20} color={Colors.primary} />
           </TouchableOpacity>
         </View>
@@ -177,6 +187,17 @@ export default function ChatDetailScreen() {
           </View>
         </View>
       </KeyboardAvoidingView>
+
+      {/* Call / Video modal */}
+      {activeCall && (
+        <CallModal
+          visible={!!activeCall}
+          type={activeCall}
+          participantName={participant.name}
+          participantAvatar={participant.avatar}
+          onClose={() => setActiveCall(null)}
+        />
+      )}
     </SafeAreaView>
   );
 }

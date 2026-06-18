@@ -17,7 +17,7 @@ export default function StoryViewer({ storyGroup, visible, onClose }: StoryViewe
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const progressInterval = useRef<NodeJS.Timeout | null>(null);
+  const progressInterval = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const stories = storyGroup.stories;
   const activeStory = stories[activeIndex];
